@@ -12,19 +12,196 @@ datasource db {
   provider = "postgresql"
 }
 
-model User { 
-  id    Int     @id @default(autoincrement()) 
-  email String  @unique
-  name  String?
-  password String
-  createdAt DateTime @default(now())
-  orders Orders[]
-} 
+model Item {
+  id                  String   @id
+  url                 String
+  name_ru             String
+  name_ua             String
+  code_vendor         String
+  code_wholesale      String
+  price_retail        Int
+  price_wholesale     Int
+  supplier_id         Int
+  image_url           String
+  cars_id             Int[]
+  part_id             Int?
+  seller_type         Int
+  ts                  DateTime @db.Timestamp(6)
+  descriptions_ru      String?
+  descriptions_ua      String?
+  similar             String[]
+  status              Int
+  assortment_id       String?
+  remains             Int
+  fields              Json?
+  category_id         String
+  price_retail_vat    Int?
+  price_wholesale_vat Int
+  attributes          Json?
 
-model Orders {
-  id        Int      @id @default(autoincrement())
-  userId    Int
-  user      User     @relation(fields: [userId], references: [id])
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  @@index([supplier_id])
+  @@index([category_id])
+  @@index([status])
+  @@index([ts])
+  @@map("items")
+}
+
+model User {
+  id            Int      @id
+  access_level  Int
+  email         String
+  password_hash String
+  password_salt String
+  fields        Json
+  ts            DateTime @db.Timestamp(6)
+  discount      Int
+
+  @@index([email])
+  @@index([access_level])
+  @@map("users")
+}
+
+model Order {
+  id         String   @id
+  user_name  String
+  user_phone String
+  user_email String
+  city       String
+  status     Int
+  ts         DateTime @db.Timestamp(6)
+  items      Json
+  other_info Json
+
+  @@index([status])
+  @@index([ts])
+  @@index([user_email])
+  @@map("orders")
+}
+
+model Agent {
+  id     String @id
+  name_ru  String
+  name_ua  String
+  fields Json
+
+  @@index([name_ru])
+  @@index([name_ua])
+  @@map("agents")
+}
+
+model Car {
+  id       Int    @id
+  parent_id Int
+  name_ru   String
+  name_ua   String
+  image_url String
+  position Int
+
+  @@index([parent_id])
+  @@index([position])
+  @@map("cars")
+}
+
+model Category {
+  id       String @id
+  name_ru   String
+  name_ua   String
+  fields   Json?
+  position Int
+  filters  Json?
+  url      String
+
+  @@index([position])
+  @@map("categories")
+}
+
+model Consignment {
+  order_id String
+  num_rn   String @id
+  cost     String
+  agent    String
+  date     String
+  link     String
+
+  @@index([order_id])
+  @@index([date])
+  @@map("consignments")
+}
+
+model Filter {
+  id          String @id
+  name_ru     String
+  name_ua     String
+  category_id Int
+  attribute   String
+  position    Int
+
+  @@index([category_id])
+  @@index([position])
+  @@map("filters")
+}
+
+model Page {
+  id          String @id
+  name_ru     String
+  name_ua     String
+  description_ru String
+  description_ua String
+  url         String
+  type_page   Int
+
+  @@index([type_page])
+  @@map("pages")
+}
+
+model Part {
+  id        Int    @id
+  parent_id Int
+  name_ru   String
+  name_ua   String
+  image_url String
+  position  Int
+
+  @@index([parent_id])
+  @@index([position])
+  @@map("parts")
+}
+
+model Supplier {
+  id          Int    @id
+  name_ru     String
+  name_ua     String
+  position    Int
+  type        Int
+  category_id String
+
+  @@index([category_id])
+  @@index([type])
+  @@index([position])
+  @@map("suppliers")
+}
+
+model Setting {
+  id          String @id
+  values      Json
+  module_name String
+
+  @@index([module_name])
+  @@map("settings")
+}
+
+model Slider {
+  id          String @id
+  caption_ru   String
+  caption_ua   String
+  status      Int
+  position    Int
+  url         String
+  image       String
+  slider_name Int
+
+  @@index([status])
+  @@index([position])
+  @@index([slider_name])
+  @@map("sliders")
 }
