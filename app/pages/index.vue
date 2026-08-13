@@ -4,8 +4,6 @@ const switchLocalePath = useSwitchLocalePath()
 
 const headerSubtitle = computed(() => t('layout.logoSubtitle'))
 const sidebarTitle = computed(() => t('layout.sidebarTitle'))
-const contactLabel = computed(() => t('layout.contactLabel'))
-const contactValue = computed(() => t('layout.contactValue'))
 const portalContent = computed(() => ({
   title: t('sidebar.portalTitle'),
   description: t('sidebar.portalDescription'),
@@ -56,44 +54,6 @@ const highlights = computed(() => [
   }
 ])
 
-const products = computed(() => [
-  {
-    key: 'suspension',
-    name: t('products.items.suspension.name'),
-    description: t('products.items.suspension.description'),
-    price: t('products.items.suspension.price')
-  },
-  {
-    key: 'cooling',
-    name: t('products.items.cooling.name'),
-    description: t('products.items.cooling.description'),
-    price: t('products.items.cooling.price')
-  },
-  {
-    key: 'brakes',
-    name: t('products.items.brakes.name'),
-    description: t('products.items.brakes.description'),
-    price: t('products.items.brakes.price')
-  },
-  {
-    key: 'wheels',
-    name: t('products.items.wheels.name'),
-    description: t('products.items.wheels.description'),
-    price: t('products.items.wheels.price')
-  },
-  {
-    key: 'filters',
-    name: t('products.items.filters.name'),
-    description: t('products.items.filters.description'),
-    price: t('products.items.filters.price')
-  },
-  {
-    key: 'electrics',
-    name: t('products.items.electrics.name'),
-    description: t('products.items.electrics.description'),
-    price: t('products.items.electrics.price')
-  }
-])
 </script>
 
 <template>
@@ -102,12 +62,9 @@ const products = computed(() => [
       :subtitle="headerSubtitle"
       :current-locale="locale"
       :switch-locale-path="switchLocalePath"
-      :nav-items="navigation"
-      :contact-label="contactLabel"
-      :contact-value="contactValue"
     />
 
-    <main class="mx-auto grid w-full max-w-[1440px] gap-6 px-6 py-8 lg:min-h-[calc(100vh-76px)] lg:grid-cols-[260px_minmax(0,1fr)] lg:px-8">
+    <main class="mx-auto grid w-full max-w-[1440px] gap-6 px-6 py-8 lg:min-h-[calc(100vh-76px)] lg:grid-cols-[280px_minmax(0,1fr)] lg:px-8">
       <HomeSidebar
         :title="sidebarTitle"
         :items="navigation"
@@ -124,7 +81,6 @@ const products = computed(() => [
         :price-label="productContent.priceLabel"
         :stats="stats"
         :highlights="highlights"
-        :products="products"
       />
     </main>
 
