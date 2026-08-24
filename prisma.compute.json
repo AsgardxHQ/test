@@ -1,0 +1,12 @@
+{
+  "region": "eu-central-1",
+  "app": {
+    "name": "omega-v2",
+    "framework": "nuxt",
+    "httpPort": 3000,
+    "build": {
+      "command": "npm run build",
+      "outputDirectory": ".output"
+    }
+  }
+}
